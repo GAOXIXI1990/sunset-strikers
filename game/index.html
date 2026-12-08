@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sunset Strikers — 5-a-side football</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #101623; height: 100%; }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f4f7ee;
+  }
+  #frame { position: relative; width: min(1280px, 100vw); }
+  canvas {
+    display: block; width: 100%; height: auto; background: #1b2334;
+    border: 3px solid #2a3348; box-sizing: border-box;
+  }
+  #hint {
+    text-align: center; font-size: 14px; color: #9aa7bd; padding: 8px 12px 4px;
+    letter-spacing: 0.02em;
+  }
+  #hint b { color: #f4f7ee; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div id="frame">
+    <canvas id="game" width="1280" height="720" aria-label="Sunset Strikers: 5-a-side football. Move with WASD or arrow keys, Space to shoot, X or click to pass."></canvas>
+  </div>
+  <div id="hint"><b>WASD / arrows</b> move &nbsp;·&nbsp; <b>Shift</b> sprint &nbsp;·&nbsp; <b>Space</b> shoot &nbsp;·&nbsp; <b>X / click</b> pass &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>R</b> restart</div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
